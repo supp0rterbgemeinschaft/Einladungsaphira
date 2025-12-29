@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Charakterakte: Saphira | Zirkus Absurdum</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Lato:ital,wght@0,300;0,400;0,700;1,400&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* --- Dunkelmodus (Standard) --- */
+            --primary-dark: #1a0a0a;
+            --primary-red: #8b0000;
+            --accent-gold: #d4af37;
+            --accent-cream: #f5e6c8;
+            --text-light: #f3ebd7; 
+            --text-muted: #c4b59d;
+            --card-bg: rgba(30, 15, 15, 0.95);
+            --border-color: rgba(212, 175, 55, 0.3);
+            --header-gradient: linear-gradient(135deg, rgba(139, 0, 0, 0.25), rgba(30, 15, 15, 0.8));
+            --highlight-bg: rgba(0, 0, 0, 0.3);
+        }
+
+        /* --- Hell-Modus Variablen --- */
+        body.light-mode {
+            --primary-dark: #fdfbf7;
+            --primary-red: #8b0000;
+            --accent-gold: #b08d1e;
+            --accent-cream: #2c1810;
+            --text-light: #1a0a0a;
+            --text-muted: #594a42;
+            --card-bg: rgba(255, 255, 255, 0.95);
+            --border-color: rgba(176, 141, 30, 0.4);
+            --header-gradient: linear-gradient(135deg, rgba(139, 0, 0, 0.1), rgba(255, 255, 255, 0.8));
+            --highlight-bg: rgba(240, 235, 220, 0.6);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        
+        body {
+            font-family: 'Lato', Helvetica, Arial, sans-serif;
+            background: var(--primary-dark);
+            color: var(--text-light);
+            min-height: 100vh;
+            line-height: 1.7;
+            transition: background 0.3s ease, color 0.3s ease;
+            padding-bottom: 5rem;
+            font-size: 16px;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: 
+                radial-gradient(ellipse at top, rgba(139, 0, 0, 0.1) 0%, transparent 60%),
+                radial-gradient(ellipse at bottom, rgba(212, 175, 55, 0.05) 0%, transparent 60%);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        /* Toggle Button */
+        .theme-toggle {
+            position: fixed;
+            top: 1rem;
+            right: 1rem;
+            background: var(--card-bg);
+            border: 2px solid var(--accent-gold);
+            color: var(--accent-gold);
+            padding: 0.5rem 1rem;
+            border-radius: 30px;
+            cursor: pointer;
+            font-family: 'Roboto Mono', monospace;
+            font-size: 0.8rem;
+            z-index: 100;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+            transition: all 0.2s ease;
+            -webkit-appearance: none; 
+        }
+
+        .container { max-width: 900px; margin: 0 auto; padding: 1rem; }
+        
+        /* --- Header --- */
+        header {
+            text-align: center;
+            padding: 3rem 0 2rem;
+            margin-bottom: 2rem;
+            border-bottom: 1px solid var(--border-color);
+            animation: fadeIn 0.8s ease-out;
+        }
+        
+        .circus-title {
+            font-family: 'Roboto Mono', monospace;
+            font-size: 0.85rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--accent-gold);
+            margin-bottom: 1rem;
+        }
+        
+        .character-name {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 8vw, 4rem);
+            font-weight: 900;
+            color: var(--accent-cream);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .character-role {
+            font-family: 'Lato', sans-serif;
+            font-size: 1.3rem;
+            font-style: italic;
+            color: var(--primary-red);
+            margin-bottom: 1.5rem;
+            font-weight: 300;
+        }
+        
+        .character-meta {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            font-family: 'Roboto Mono', monospace;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            letter-spacing: 0.5px;
+        }
+
+        /* --- Collapsible Sections --- */
+        .section {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            margin-bottom: 1rem;
+            border-radius: 6px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .section-header {
+            background: var(--header-gradient);
+            padding: 1.25rem 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer; 
+            border-bottom: 1px solid transparent;
+            transition: background 0.3s ease;
+            -webkit-tap-highlight-color: rgba(0,0,0,0);
+            -webkit-user-select: none;
+            user-select: none;
+        }
+
+        .section.open .section-header {
+            border-bottom: 1px solid var(--border-color);
+            background: rgba(139, 0, 0, 0.1);
+        }
+        
+        .header-content { display: flex; align-items: center; gap: 1rem; pointer-events: none; }
+        .section-icon { font-size: 1.5rem; }
+        
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--accent-gold);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .toggle-icon {
+            color: var(--accent-gold);
+            font-size: 1.2rem;
+            transition: transform 0.4s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+            pointer-events: none;
+        }
+
+        .section.open .toggle-icon { transform: rotate(180deg); }
+        
+        .section-content { 
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-out, opacity 0.4s ease, padding 0.4s ease;
+            cursor: auto; 
+        }
+
+        .section.open .section-content {
+            max-height: 5000px; 
+            opacity: 1;
+            padding: 1.5rem;
+        }
+        
+        /* --- Content Styles --- */
+        .essence-box {
+            background: linear-gradient(135deg, rgba(139, 0, 0, 0.2), rgba(212, 175, 55, 0.1));
+            border-left: 4px solid var(--primary-red);
+            padding: 1.5rem;
+            font-size: 1.15rem;
+            font-style: italic;
+            line-height: 1.8;
+            margin: 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .text-content { font-size: 1.05rem; line-height: 1.9; }
+        
+        .trait-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1rem;
+        }
+        
+        .trait-item {
+            display: flex;
+            gap: 1rem;
+            padding: 1rem;
+            background: var(--highlight-bg);
+            border-left: 3px solid var(--accent-gold);
+            border-radius: 0 4px 4px 0;
+        }
+        
+        .trait-icon { font-size: 1.3rem; flex-shrink: 0; }
+        .trait-label { font-weight: 700; color: var(--accent-cream); display: block; margin-bottom: 0.25rem; }
+        .trait-desc { font-size: 0.95rem; color: var(--text-muted); }
+        
+        .phrases-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 0.75rem;
+        }
+        
+        .phrase-item {
+            font-family: 'Roboto Mono', monospace;
+            font-size: 0.85rem;
+            padding: 1rem 1rem 1rem 2rem;
+            background: var(--highlight-bg);
+            border: 1px solid var(--border-color);
+            color: var(--accent-cream);
+            position: relative;
+            border-radius: 4px;
+            letter-spacing: -0.5px;
+            word-break: break-word;
+        }
+        .phrase-item::before { content: '»'; position: absolute; left: 0.75rem; color: var(--accent-gold); font-weight: bold; }
+        
+        .relationship-item {
+            padding: 1.25rem;
+            margin-bottom: 1rem;
+            background: var(--highlight-bg);
+            border: 1px solid var(--border-color);
+            display: grid;
+            grid-template-columns: 150px 1fr;
+            gap: 1rem;
+            border-radius: 4px;
+        }
+        .relationship-name {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--accent-gold);
+            border-right: 1px solid var(--border-color);
+            padding-right: 1rem;
+        }
+        .relationship-role {
+            font-family: 'Roboto Mono', monospace;
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            display: block;
+            margin-top: 0.25rem;
+            letter-spacing: 0.5px;
+        }
+        
+        .mission-box {
+            background: rgba(139, 0, 0, 0.08);
+            border: 1px solid rgba(139, 0, 0, 0.3);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border-radius: 4px;
+        }
+        .mission-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--primary-red);
+            margin-bottom: 0.5rem;
+        }
+        .mission-subtitle {
+            font-family: 'Roboto Mono', monospace;
+            font-size: 0.75rem;
+            color: var(--accent-gold);
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+        }
+        .mission-list { list-style: none; padding-left: 0; }
+        .mission-list li { padding: 0.3rem 0 0.3rem 1.5rem; position: relative; }
+        .mission-list li::before { content: '◆'; position: absolute; left: 0; color: var(--accent-gold); font-size: 0.7rem; }
+        
+        /* Internal Secrets (Nested Accordion) */
+        .secret-box {
+            background: linear-gradient(135deg, rgba(0, 0, 0, 0.2), rgba(139, 0, 0, 0.05));
+            border: 1px solid var(--border-color);
+            margin-bottom: 0.75rem;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        
+        .secret-inner-header {
+            padding: 1rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.03);
+            transition: background 0.2s;
+            -webkit-tap-highlight-color: rgba(0,0,0,0);
+            -webkit-user-select: none;
+            user-select: none;
+        }
+        .secret-inner-header:hover { background: rgba(255, 255, 255, 0.07); }
+        .secret-number {
+            font-family: 'Roboto Mono', monospace;
+            font-size: 0.7rem;
+            color: var(--accent-gold);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            pointer-events: none;
+        }
+        .secret-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--accent-cream);
+            margin-top: 0.25rem;
+            pointer-events: none;
+        }
+        .secret-inner-content {
+            display: none;
+            padding: 1.25rem;
+            border-top: 1px solid var(--border-color);
+            background: rgba(0, 0, 0, 0.2);
+            cursor: auto; 
+        }
+        .secret-box.active .secret-inner-content { display: block; animation: slideDown 0.3s ease; }
+        .secret-box.active .secret-toggle-icon { transform: rotate(180deg); }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; } to { opacity: 1; }
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.15), rgba(139, 0, 0, 0.1));
+            border: 1px solid var(--accent-gold);
+            padding: 1.5rem;
+            text-align: center;
+            border-radius: 4px;
+        }
+        .highlight-box p { font-size: 1.1rem; font-style: italic; line-height: 1.8; }
+        
+        .play-tips { display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+        .play-tip { display: flex; gap: 0.75rem; padding: 0.75rem; background: var(--highlight-bg); border-radius: 4px; align-items: center; }
+        .play-tip-icon { color: var(--accent-gold); font-size: 1.2rem; }
+        
+        .improv-example {
+            background: var(--highlight-bg);
+            padding: 1rem 1.25rem;
+            margin-bottom: 1rem;
+            border-left: 3px solid var(--primary-red);
+        }
+        .improv-question { font-style: italic; color: var(--text-muted); margin-bottom: 0.5rem; }
+        .improv-answer { color: var(--accent-cream); }
+        .improv-answer::before { content: '→ '; color: var(--accent-gold); }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+            border-top: 1px solid var(--border-color);
+        }
+        .footer-circus {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--accent-gold);
+            margin-bottom: 0.5rem;
+        }
+        .footer-tagline {
+            font-family: 'Roboto Mono', monospace;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        @media (max-width: 600px) {
+            .relationship-item { grid-template-columns: 1fr; }
+            .relationship-name { border-right: none; border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem; }
+        }
+    </style>
+</head>
+<body>
+    <button class="theme-toggle" onclick="toggleTheme()" id="themeBtn">☀️ Hell</button>
+
+    <div class="container">
+        <header>
+            <div class="circus-title">🎪 Zirkus Absurdum – Charakterakte 🎪</div>
+            <h1 class="character-name">Saphira (Sarah)</h1>
+            <p class="character-role">Archivarin des Chaos & Punktejägerin</p>
+            <div class="character-meta">
+                <span>📅 30 Jahre</span>
+                <span>⏱️ 12 Jahre im Zirkus (Urgestein)</span>
+            </div>
+        </header>
+
+        <div class="section">
+            <div class="section-header" onclick="">
+                <div class="header-content">
+                    <span class="section-icon">🧠</span>
+                    <h2 class="section-title">Deine persönliche Essenz</h2>
+                </div>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <div class="essence-box">
+                    Du bist eine High-Speed-Redeflut mit Sammelwahn: Du füllst Stille, weil Stille dich zerlegt. Du jagst Seriennummern und Punkte, weil Zahlen sich sicherer anfühlen als Menschen. Du bist emotional überfordert, aber du überforderst lieber zuerst den Raum: reden, scannen, sammeln, bewerten, sabotieren – Hauptsache, du musst nicht fühlen.
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-header" onclick="">
+                <div class="header-content">
+                    <span class="section-icon">📜</span>
+                    <h2 class="section-title">Deine Geschichte</h2>
+                </div>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <p class="text-content">
+                    Du bist im Zirkus groß geworden: Manege statt Schule, Proben statt Pausen, Applaus statt Zuhause. Du warst nie allein, weil Smaragd da war – deine Zwillingsschwester. Ihr wart glücklich, unzertrennlich.
+                </p>
+                <p class="text-content" style="margin-top: 1rem;">
+                    Ihr seid jahrelang als „siamesische Zwillinge“ aufgetreten. Das war nicht nur Nummer – das hat dich geprägt. Dein Kopf ist auf „Wir“ eingestellt. Doch dann gab es den Unfall, das Krankenhaus, und plötzlich warst du die „einsame Hälfte“. Beerdigung, geschlossener Sarg, Trauer. Jahrelange Trauer. Valentin hat dich getröstet, aber er hat dich auch gezwungen, deine Trauer jeden Abend zu verkaufen.
+                </p>
+                <p class="text-content" style="margin-top: 1rem;">
+                    Seitdem stockst du mitten im Satz, weil dein Kopf erwartet, dass jemand ihn beendet. Du redest ununterbrochen, weil Stille bedeutet: Jetzt ist es wirklich wahr. Und du sammelst Müll und Nummern, um zu beweisen, dass du existierst.
+                </p>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-header" onclick="">
+                <div class="header-content">
+                    <span class="section-icon">⚡</span>
+                    <h2 class="section-title">Emotionales Profil</h2>
+                </div>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <div class="trait-grid">
+                    <div class="trait-item">
+                        <span class="trait-icon">🗣️</span>
+                        <div><span class="trait-label">Redeflut als Schutz</span><span class="trait-desc">Reden hält dich oben. Schweigen zieht dich runter.</span></div>
+                    </div>
+                    <div class="trait-item">
+                        <span class="trait-icon">📦</span>
+                        <div><span class="trait-label">Sammelzwang / Archivwahn</span><span class="trait-desc">Wegwerfen fühlt sich an wie „wieder verlieren“. Dinge sind Beweise.</span></div>
+                    </div>
+                    <div class="trait-item">
+                        <span class="trait-icon">📈</span>
+                        <div><span class="trait-label">Leaderboard-Fixierung</span><span class="trait-desc">Punkte sind dein Ersatz für Sicherheit und Anerkennung.</span></div>
+                    </div>
+                    <div class="trait-item">
+                        <span class="trait-icon">📓</span>
+                        <div><span class="trait-label">Nachtragend</span><span class="trait-desc">Du speicherst Kränkungen wie Beweise auf einer schwarzen Liste.</span></div>
+                    </div>
+                    <div class="trait-item">
+                        <span class="trait-icon">⚡</span>
+                        <div><span class="trait-label">Übererregt & fragil</span><span class="trait-desc">Du zitterst und schreist, aber du stoppst nicht – du beschleunigst.</span></div>
+                    </div>
+                    <div class="trait-item">
+                        <span class="trait-icon">🔧</span>
+                        <div><span class="trait-label">Sabotage-Reflex</span><span class="trait-desc">Wenn du dich bedroht fühlst, spielst du nicht fair – du spielst „überleben“.</span></div>
+                    </div>
+                    <div class="trait-item">
+                        <span class="trait-icon">👯‍♀️</span>
+                        <div><span class="trait-label">Zwillings-Ticks</span><span class="trait-desc">Dein Körper macht „Wir“-Bewegungen ins Leere.</span></div>
+                    </div>
+                    <div class="trait-item">
+                        <span class="trait-icon">🧦</span>
+                        <div><span class="trait-label">Socke „Smaragd“</span><span class="trait-desc">Dein Ventil für Aggression. Sie ist deine Schattenseite.</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-header" onclick="">
+                <div class="header-content">
+                    <span class="section-icon">🗣️</span>
+                    <h2 class="section-title">Deine Vorstellung</h2>
+                </div>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <p style="margin-bottom: 1rem; color: var(--accent-gold); font-weight: bold;">Das könntest du über dich in der ersten Runde sagen:</p>
+                <div class="essence-box" style="margin-bottom: 1rem; border-left-color: var(--accent-gold);">
+                    „Ich bin Saphira. Urgestein. Ich kenne hier jede Ecke, jede Kiste, jede Seriennummer – und ja, das ist wichtig, weil Details die Wahrheit sind. Ich sammle Beweise. Für was fragt ihr? FÜR ALLES. Und Punkte. Punkte sind ehrlich. Wenn du was findest: dreh’s um, gib’s her, ich sag dir, was das wert ist. Und wenn jemand meint, er kann mich im Ranking überholen… dann viel Glück. Wirklich.“
+                </div>
+                <p style="margin-bottom: 1rem; font-style: italic; color: var(--text-muted); font-size: 0.9rem;">
+                    Regieanweisung: Sprich schnell, wechsel die Themen, während du redest. Fummel an Gegenständen. Schau ständig irgendwo hin, als würdest du noch jemanden „mitdenken“.
+                </p>
+                <p style="margin-top: 1rem;"><strong>Zusätzliche Hinweise:</strong></p>
+                <ul class="mission-list" style="margin-top: 0.5rem;">
+                    <li>Nenne Begriffe wie „Archiv“, „Seriennummer“ oder „Punkte“</li>
+                    <li>Lass 1x unbewusst einen Satz offen hängen, als würde jemand ihn beenden</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-header" onclick="">
+                <div class="header-content">
+                    <span class="section-icon">🔐</span>
+                    <h2 class="section-title">Deine 5 Geheimnisse</h2>
+                </div>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <p style="margin-bottom: 1rem; font-style: italic; opacity: 0.8;">Klicke auf die einzelnen Geheimnisse, um sie zu lesen:</p>
+
+                <div class="secret-box">
+                    <div class="secret-inner-header" onclick="">
+                        <div>
+                            <div class="secret-number">Geheimnis 1 – Das Mordmotiv</div>
+                            <div class="secret-title">„Die monetarisierte Seele“</div>
+                        </div>
+                        <span class="toggle-icon secret-toggle-icon">▼</span>
+                    </div>
+                    <div class="secret-inner-content">
+                        <p>Du hast heute herausgefunden, dass Valentin Smaragd nicht sterben lassen hat. Er hat sie damals nach dem Unfall, noch in der Narkose, für eine astronomische Summe an eine Freakshow in Übersee verkauft. Noch dazu bekommt er monatlich eine fette Summe für die "Lizens". Das ist Blutgeld. Den leeren Sarg und deine „Rolle“ als trauernde, einsame Hälfte hat er inszeniert, um Eintrittskarten über Mitleid zu verkaufen.</p>
+                        <p style="margin-top: 0.8rem;">Er hat dich jahrelang psychisch missbraucht, indem er dich um jemanden weinen ließ, der noch lebt. Deine Schwester arbeitet. Und Valentin kassiert seit Jahren doppelt.</p>
+                        <p style="margin-top: 0.8rem;"><strong>Der Beweis:</strong> Du hast einen Überweisungsbeleg aus dem Safe mitgenommen und bist murmelnd rausgestolpert: <em>„Las Vegas. Ausgerechnet Las Vegas.“</em></p>
+                    </div>
+                </div>
+
+                <div class="secret-box">
+                    <div class="secret-inner-header" onclick="">
+                        <div>
+                            <div class="secret-number">Geheimnis 2 – Das Ablenkungsgeheimnis</div>
+                            <div class="secret-title">„Der Tresor-Knacker (Leaderboard Edition)“</div>
+                        </div>
+                        <span class="toggle-icon secret-toggle-icon">▼</span>
+                    </div>
+                    <div class="secret-inner-content">
+                        <p>Du warst vor Valentins offenem Wandtresor gekniet, hast gezittert und hektisch getippt. Es sah aus wie ein Diebstahl, aber die Wahrheit ist: Du spielst das interne Leaderboard-Spiel gegen Malik und Sera.</p>
+                        <p>Der Tresor hat eine extrem seltene, hochpunktige Seriennummer im Inneren der Tür. Du wolltest nur den Scan, um im Ranking an Malik vorbeizuziehen. Dass du dabei die Belege über Smaragd gefunden hast, war Zufall.</p>
+                        <p style="margin-top: 0.8rem;">Als die Leiche gefunden wurde, hattest du einen Anfall von völliger Dissoziation und hast Malik dein Handy unter die Nase gehalten: <em>„Guck mal! Ich habe den Jackpot! 300 Punkte für den Safe! Nimm das, du lahme Ente!“</em></p>
+                    </div>
+                </div>
+
+                <div class="secret-box">
+                    <div class="secret-inner-header" onclick="">
+                        <div>
+                            <div class="secret-number">Geheimnis 3 – Das peinliche Geheimnis</div>
+                            <div class="secret-title">„Die Socke des Grauens“</div>
+                        </div>
+                        <span class="toggle-icon secret-toggle-icon">▼</span>
+                    </div>
+                    <div class="secret-inner-content">
+                        <p>In deiner Tasche wohnt „Smaragd“ – eine alte, graue Wollsocke mit aufgeklebten Wackelaugen. Wenn du überfordert bist, ziehst du sie über die Hand. Das Skurrile: Die Socke ist böse. Sie beleidigt Leute, flucht und gibt aggressive Ratschläge (<em>„Stich ihm ins Auge!“</em>).</p>
+                        <p>Du behandelst den Stofffetzen wie die autoritäre Hälfte, die du vermisst. Heute morgen hast du gesehen, dass Malik im Ranking führt. Du hast dich zur Socke auf dem Kopfkissen gedreht und sie beschuldigt: <em>„Hast du das zugelassen? Warum hast du mich nicht geweckt?!“</em></p>
+                    </div>
+                </div>
+
+                <div class="secret-box">
+                    <div class="secret-inner-header" onclick="">
+                        <div>
+                            <div class="secret-number">Geheimnis 4 – Kleines persönliches Geheimnis A</div>
+                            <div class="secret-title">„Das mobile Müll-Museum“</div>
+                        </div>
+                        <span class="toggle-icon secret-toggle-icon">▼</span>
+                    </div>
+                    <div class="secret-inner-content">
+                        <p>Deine Tasche ist ein „Schwarzes Loch“ voller Müll, den du „Das Archiv“ nennst. Du bist ein emotionaler Messie. Du kannst nichts wegwerfen, weil jedes Teil ein Beweis deiner Existenz ist, die Valentin auslöschen wollte.</p>
+                        <p>In deiner Tasche kleben Artefakte der letzten Jahre aneinander: Ein Stück vom Verband nach der OP, eine leere Dose grünes Red Bull von 2023, alter Kaugummi. Wenn man in deine Tasche greift, fasst man in eine klebrige Masse aus Erinnerungen. Du verteidigst diesen Müllsack wie einen Schatz.</p>
+                    </div>
+                </div>
+
+                <div class="secret-box">
+                    <div class="secret-inner-header" onclick="">
+                        <div>
+                            <div class="secret-number">Geheimnis 5 – Kleines persönliches Geheimnis B</div>
+                            <div class="secret-title">„Sabotage ist auch eine Taktik“</div>
+                        </div>
+                        <span class="toggle-icon secret-toggle-icon">▼</span>
+                    </div>
+                    <div class="secret-inner-content">
+                        <p>Du jagst Kennzeichen und Codes für das Leaderboard gegen die „Neulinge“ (Malik und Sera). Aber du spielst nicht fair.</p>
+                        <p>Da du den Zirkus in- und auswendig kennst, findest du alle Verstecke zuerst. Wenn du eine Seriennummer notiert hast, kratzt du sie danach mit dem Schlüssel weg oder klebst deinen Kaugummi drüber. Damit stellst du sicher, dass die anderen diese Punkte niemals bekommen können. Du sabotierst dein eigenes Inventar, nur um zu gewinnen.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-header" onclick="">
+                <div class="header-content">
+                    <span class="section-icon">👥</span>
+                    <h2 class="section-title">Deine Beziehungen</h2>
+                </div>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <div class="relationship-item">
+                    <div class="relationship-name">Valentin<span class="relationship-role">Investor/Opfer</span></div>
+                    <p class="relationship-desc">Er hat sich als dein Tröster inszeniert, war aber dein Gefängniswärter. Er hat deinen Schmerz zu Geld gemacht und dir die Wahrheit über Smaragd geraubt. Dein Hass auf ihn ist jetzt, wo du den Beleg kennst, grenzenlos.</p>
+                </div>
+                <div class="relationship-item">
+                    <div class="relationship-name">Sera<span class="relationship-role">Porzellanpuppe</span></div>
+                    <p class="relationship-desc">Du liebst Sera, weil sie dir zuhört. Sie ist dein „da darf ich reden“. Gleichzeitig macht sie dich wahnsinnig, wenn sie abdriftet. Du bist bei ihr beschützend, aber auch possessiv: Du willst bestimmen, was sie wissen soll und wann.</p>
+                </div>
+                <div class="relationship-item">
+                    <div class="relationship-name">Malik<span class="relationship-role">Rivale</span></div>
+                    <p class="relationship-desc">Dein Erzfeind im Leaderboard. Er hat heute Nacht Punkte gemacht, während du geschlafen hast – das nimmst du persönlich. Du bist überzeugt, dass er trickst. Tief drin willst du nicht nur gewinnen – du willst, dass er dich ernst nimmt.</p>
+                </div>
+                <div class="relationship-item">
+                    <div class="relationship-name">Ruben<span class="relationship-role">Fakir</span></div>
+                    <p class="relationship-desc">Ruben ist langsam, das nervt – aber er ist auch einer der wenigen, die dich einfach reden lassen, ohne dich zu bewerten. Wenn er wach ist, hört er wirklich zu. Wenn Ruben dir hilft, merkst du dir das wie einen Treuesiegel-Stempel.</p>
+                </div>
+                <div class="relationship-item">
+                    <div class="relationship-name">Jasper<span class="relationship-role">Bauchredner</span></div>
+                    <p class="relationship-desc">Jasper hasst dein Chaos, und du spürst das sofort. Du provozierst ihn gern, weil er so zuverlässig in den „Regel-Modus“ kippt. Gleichzeitig ist er nützlich, wenn etwas kaputt ist. Du willst nur nicht, dass er dich wie ein Problem behandelt.</p>
+                </div>
+                <div class="relationship-item">
+                    <div class="relationship-name">Damian<span class="relationship-role">Hütchenspieler</span></div>
+                    <p class="relationship-desc">Dein Gauner. Bei ihm musst du nicht so tun, als wärst du brav. Du nutzt ihn gern als Ablenkung, weil er labern kann, wenn du kurz vorm Kippen bist. Du traust ihm nicht blind, aber du traust ihm zu, dass er dich nicht sofort moralisch zerlegt.</p>
+                </div>
+                <div class="relationship-item">
+                    <div class="relationship-name">Lena<span class="relationship-role">Stuntfrau</span></div>
+                    <p class="relationship-desc">Lena ist dir zu direkt und zu wenig entschuldigend. Trotzdem respektierst du, dass sie echt ist und keine Fassade spielt. Du testest sie manchmal mit Sticheleien, um zu sehen, ob sie dich wegwischt oder stehen bleibt.</p>
+                </div>
+                <div class="relationship-item">
+                    <div class="relationship-name">Silas<span class="relationship-role">Clown</span></div>
+                    <p class="relationship-desc">Er ist unterhaltsam, weil er weird ist. Du behandelst ihn wie ein Fundstück: beobachten, einordnen, bewerten. Aber wehe, er fasst deine Tasche an – das ist dein Gedächtnis, kein Spielzeug. Da wirst du sofort aggressiv.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-header" onclick="">
+                <div class="header-content">
+                    <span class="section-icon">🎯</span>
+                    <h2 class="section-title">Deine Missionen</h2>
+                </div>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <div class="mission-box">
+                    <div class="mission-title">📢 Startmission: „Archiv-Offensive“</div>
+                    <div class="mission-subtitle">Zeitrahmen: erste 20 Minuten</div>
+                    <p><strong>Aufgabe:</strong> Untersuche mindestens 5 Gegenstände (drehen, Unterseite prüfen, ins Licht halten) und verkünde laut Seriennummer + Punktzahl.</p>
+                    <p style="margin-top: 1rem;"><strong>Zusatz:</strong> Versuche mindestens einen Gegenstand einzustecken.</p>
+                    <p style="margin-top: 1rem;"><strong>Beispiel:</strong> „Weinglas, Seriennummer WG-2019-447, 50 Punkte! Jackpot!“</p>
+                </div>
+
+                <div class="mission-box">
+                    <div class="mission-title">👯‍♀️ Dauermission: „Zwillings-Ticks“</div>
+                    <div class="mission-subtitle">Mindestens 2x pro Runde</div>
+                    <p><strong>Aufgabe:</strong> Du fällst in „Wir“-Reflexe: Blick zur Seite, Satz bricht ab, Bewegung ins Leere.</p>
+                    <ul class="mission-list" style="margin-top: 0.5rem;">
+                        <li>„Smaragd würde jetzt—“ stocken „—egal, weiter!“</li>
+                        <li>Du hältst kurz einen Gegenstand hin, als würdest du ihn jemandem reichen.</li>
+                        <li>Du lachst kurz über etwas, das niemand gesagt hat.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-header" onclick="">
+                <div class="header-content">
+                    <span class="section-icon">💬</span>
+                    <h2 class="section-title">Standard-Sätze</h2>
+                </div>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <p style="margin-bottom: 1rem; color: var(--text-muted); font-style: italic;">Chaos, Punkte & Socke:</p>
+                <div class="phrases-grid">
+                    <div class="phrase-item">300 Punkte! Nimm das, du lahme Ente!</div>
+                    <div class="phrase-item">Ich führe! Ich gewinne das Spiel!</div>
+                    <div class="phrase-item">Keine Zeit! Zeit ist Punkte!</div>
+                    <div class="phrase-item">Das ist Beweismaterial von 2012!</div>
+                    <div class="phrase-item">Nicht anfassen! Das klebt aus Gründen!</div>
+                    <div class="phrase-item">Smaragd hat heute schlechte Laune.</div>
+                    <div class="phrase-item">Sag’s ihm. SAG’S IHM!</div>
+                    <div class="phrase-item">Alles ist falsch! Verstehst du das nicht?!</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-header" onclick="">
+                <div class="header-content">
+                    <span class="section-icon">🎭</span>
+                    <h2 class="section-title">Wie du spielst</h2>
+                </div>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <p style="margin-bottom: 1.5rem; font-size: 1.1rem;">Übergeordnetes Ziel: Nicht wieder ausgelöscht werden. Beweisen, dass du zählst.</p>
+                <div class="play-tips">
+                    <div class="play-tip"><span class="play-tip-icon">👁️</span><span>Bewege dich wie ein Scanner: drehen, gucken, prüfen.</span></div>
+                    <div class="play-tip"><span class="play-tip-icon">🔢</span><span>Übersetze alles in Punkte: Gespräche sind „nützlich“ oder „Müll“.</span></div>
+                    <div class="play-tip"><span class="play-tip-icon">⚡</span><span>Bei Angst beschleunigst du. Wenn du still wirst, ist es ernst.</span></div>
+                    <div class="play-tip"><span class="play-tip-icon">🔧</span><span>Sabotiere, wenn du dich bedroht fühlst. Aus Reflex.</span></div>
+                    <div class="play-tip"><span class="play-tip-icon">💖</span><span>Kontrolliere Sera. Spiel das als Liebe, die zu fest zupackt.</span></div>
+                    <div class="play-tip"><span class="play-tip-icon">🧦</span><span>Socke raus = Überforderung. Wenn Smaragd spricht, kippst du gleich.</span></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-header" onclick="">
+                <div class="header-content">
+                    <span class="section-icon">💡</span>
+                    <h2 class="section-title">Improvisationsregeln</h2>
+                </div>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <div class="highlight-box" style="margin-bottom: 1.5rem;">
+                    <p><strong>Regel bei Konfrontation:</strong> Du gehst nicht in ruhige Erklärungen. Du gehst in Tempo und Ablenkung: neues Objekt, neue Seriennummer, neuer Monolog – bis die andere Person den Faden verliert.</p>
+                </div>
+                <div class="improv-example">
+                    <div class="improv-question">„Warum redest du so viel?“</div>
+                    <div class="improv-answer">„Weil Stille gefährlich ist. Nächste Frage.“</div>
+                </div>
+                <div class="improv-example">
+                    <div class="improv-question">„Was ist in deiner Tasche?“</div>
+                    <div class="improv-answer">„ARCHIV. Fass. Das. Nicht. An.“</div>
+                </div>
+                <div class="improv-example">
+                    <div class="improv-question">„Warum warst du am Tresor?“</div>
+                    <div class="improv-answer">„Seriennummer. Jackpot. Das ist Mathematik.“</div>
+                </div>
+                <div class="improv-example">
+                    <div class="improv-question">„Warum redest du mit der Socke?“</div>
+                    <div class="improv-answer">„Smaragd ist ehrlich. Du bist’s nicht.“</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-header" onclick="">
+                <div class="header-content">
+                    <span class="section-icon">⭐</span>
+                    <h2 class="section-title">Final Reminder</h2>
+                </div>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <div class="highlight-box">
+                    <p>Du bist keine Comedyfigur. Du bist eine Person, die sich mit Reden, Sammeln und Punkten über Wasser hält, weil dein inneres „Wir“ ein Loch hat.</p>
+                    <p style="margin-top: 1rem;">Dein Chaos ist eine Rettungsweste. Und wenn die kurz verrutscht, sieht man darunter etwas sehr Altes: <strong>Ein Mensch, der zu lange gelernt hat, dass Verlust einfach passiert – und dass man nur überlebt, wenn man schneller wird als die Stille.</strong></p>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <div class="footer-circus">🎪 Zirkus Absurdum 🎪</div>
+            <div class="footer-tagline">Das Krimi-Dinner wartet auf dich</div>
+        </footer>
+    </div>
+
+    <script>
+        // SCRIPT FÜR INTERAKTIVITÄT
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            document.addEventListener('click', function(e) {
+
+                // 1. Check: Wurde ein Haupt-Section-Header geklickt?
+                const sectionHeader = e.target.closest('.section-header');
+                
+                // 2. Check: Wurde ein Geheimnis-Header geklickt?
+                const secretHeader = e.target.closest('.secret-inner-header');
+
+                // Logik für Geheimnisse (muss vor Sektion kommen)
+                if (secretHeader) {
+                    const box = secretHeader.closest('.secret-box');
+                    if (box) {
+                        box.classList.toggle('active');
+                        e.stopPropagation(); 
+                        return;
+                    }
+                }
+
+                // Logik für Haupt-Sektionen
+                if (sectionHeader) {
+                    const section = sectionHeader.closest('.section');
+                    if (section) {
+                        section.classList.toggle('open');
+                    }
+                }
+            });
+        });
+
+        function toggleTheme() {
+            const body = document.body;
+            const btn = document.getElementById('themeBtn');
+            body.classList.toggle('light-mode');
+
+            if (body.classList.contains('light-mode')) {
+                btn.textContent = '🌙 Dunkel';
+            } else {
+                btn.textContent = '☀️ Hell';
+            }
+        }
+    </script>
+</body>
+</html>
